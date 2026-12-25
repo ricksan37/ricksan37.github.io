@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jusqu’où confier la qualité des données à une IA ? | Riccardo Santini</title>
+<meta name="description" content="L’IA propose, je décide, le code exécute : 17 erreurs sur 20 repérées lors d’un test à l’aveugle.">
+<script>
+// Applied before the first paint, so a saved dark theme never flashes white
+try { if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch {}
+const T = {"light": ["Thème clair", "Clair"], "dark": ["Thème sombre", "Sombre"], "week0": "Au départ, 100 offres sur 100 sont en ligne", "week1": "Après 1 semaine, {left} offres sur 100 sont encore en ligne", "weeks": "Après {week} semaines, {left} offres sur 100 sont encore en ligne", "errors": "{n} erreurs trouvées sur 20", "count": "{n} projets avec {tool}"};
+</script>
+<link rel="stylesheet" href="../style.css"><style>:root{--blue:#A3224E;--dot:#C43A66}[data-theme=dark]{--blue:#F08AAE;--dot:#C43A66}</style>
+</head>
+<body>
+<nav aria-label="Site"><div class="in">
+<a class="me" href="../index.html">Riccardo Santini</a>
+<div class="menu"><a href="../index.html#projets">Projets</a><a href="../index.html#parcours">Parcours</a><a href="../index.html#veille">Veille et articles</a><a href="../index.html#contact">Contact</a></div>
+<div class="tools"><div class="lang" role="group" aria-label="Langue"><a href="../projets/controle-qualite.html" hreflang="fr" lang="fr" title="Français" aria-current=true>FR</a><a href="../en/projets/controle-qualite.html" hreflang="en" lang="en" title="English">EN</a><a href="../it/projets/controle-qualite.html" hreflang="it" lang="it" title="Italiano">IT</a></div>
+<button type="button" id="theme" hidden></button></div>
+</div></nav>
+<main class="page project">
+<a class="back" href="../index.html#projets">Tous les projets</a>
+<header><div><p class="side">Contrôle qualité</p><h1>Jusqu’où confier la qualité des données à une IA ?</h1><p class="hook">L’IA propose, je décide, le code exécute : 17 erreurs sur 20 repérées lors d’un test à l’aveugle.</p><p class="side">Python, pandas, Pandera, Claude, Gemini</p></div>
+<figure><div id="errors" aria-hidden="true"><div class="level"><span class="side">Faciles</span><div class="dots"><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></div></div><div class="level"><span class="side">Moyennes</span><div class="dots"><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot open"></i></div></div><div class="level"><span class="side">Difficiles</span><div class="dots"><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot open"></i><i class="dot open"></i></div></div></div>
+<div class="switch" role="group" aria-label="Version du contrôle"><button type="button" aria-pressed="false" data-found="6,5,1">Version 1, 15 règles</button><button type="button" aria-pressed="true" data-found="7,6,4">Version 2, 18 règles</button></div>
+<figcaption><strong id="e-title">17 erreurs trouvées sur 20</strong><span>Point plein : erreur trouvée. Cercle vide : erreur manquée. Chaque version a été testée sur un mois simulé différent.</span></figcaption></figure></header>
+<div class="story"><section><h2>Le problème</h2><p>Chez un marchand de vin en ligne (cas d’étude), les stocks, les prix et les ventes viennent de trois fichiers rapprochés à la main. Un stock négatif ou un prix sous le prix d’achat peut finir dans un chiffre présenté en réunion.</p></section><section><h2>Ce que j’ai construit</h2><p>Un contrôle de 18 règles, relançable sur chaque nouvel export. Chaque alerte dit quoi vérifier, pourquoi, et à quelle équipe.</p></section><section><h2>Ce que l’IA a changé</h2><p>Claude a repéré nettement plus d’erreurs que ma propre liste, mais aussi une centaine d’alertes en trop. J’ai trié, un peu trop sévèrement : trois règles écartées se sont révélées utiles. En les reprenant, je suis passé de 12 à 17 erreurs trouvées sur 20, lors de tests à l’aveugle.</p></section><section><h2>Ce que j’en retiens</h2><p>L’IA est très bonne pour imaginer des contrôles, pas pour décider seule lesquels garder. Je la mettrais dans la conception des règles, jamais dans leur exécution.</p></section><section><h2>Avant une mise en production</h2><p>Valider sur de vrais exports, car mes mois de test étaient simulés, et comparer chaque mois au précédent pour attraper les erreurs restantes.</p></section></div>
+<a class="next tint" href="startup-atlas.html" style="--l:#7A5A00;--d:#FFD23F;--dot:#F2BE00"><span class="side">Projet suivant, Startup Atlas</span><span class="big">Combien d’investisseurs se cachent derrière 4 724 noms ?</span></a>
+</main>
+<footer class="page">Les projets marqués «&nbsp;cas d’étude&nbsp;» sont des mises en situation, pas des missions pour de vrais clients.</footer>
+<script src="../site.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where does a sales opportunity really come from? | Riccardo Santini</title>
+<meta name="description" content="A dbt model that looks for the best evidence, keeps it and ignores the rest.">
+<script>
+// Applied before the first paint, so a saved dark theme never flashes white
+try { if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch {}
+const T = {"light": ["Light theme", "Light"], "dark": ["Dark theme", "Dark"], "week0": "At the start, 100 job ads out of 100 are online", "week1": "After 1 week, {left} job ads out of 100 are still online", "weeks": "After {week} weeks, {left} job ads out of 100 are still online", "errors": "{n} out of 20 errors found", "count": "{n} projects using {tool}"};
+</script>
+<link rel="stylesheet" href="../../style.css"><style>:root{--blue:#00735F;--dot:#12A38A}[data-theme=dark]{--blue:#4FD1B5;--dot:#12A38A}</style>
+</head>
+<body>
+<nav aria-label="Site"><div class="in">
+<a class="me" href="../index.html">Riccardo Santini</a>
+<div class="menu"><a href="../index.html#projets">Projects</a><a href="../index.html#parcours">Background</a><a href="../index.html#veille">Articles</a><a href="../index.html#contact">Contact</a></div>
+<div class="tools"><div class="lang" role="group" aria-label="Language"><a href="../../projets/attribution-commerciale.html" hreflang="fr" lang="fr" title="Français">FR</a><a href="../../en/projets/attribution-commerciale.html" hreflang="en" lang="en" title="English" aria-current=true>EN</a><a href="../../it/projets/attribution-commerciale.html" hreflang="it" lang="it" title="Italiano">IT</a></div>
+<button type="button" id="theme" hidden></button></div>
+</div></nav>
+<main class="page project">
+<a class="back" href="../index.html#projets">All projects</a>
+<header><div><p class="side">Sales attribution</p><h1>Where does a sales opportunity really come from?</h1><p class="hook">A dbt model that looks for the best evidence, keeps it and ignores the rest.</p><p class="side">dbt, SQL</p><p class="links"><a class="go" href="https://www.linkedin.com/feed/update/urn:li:activity:7521828361388617728/">Read the original post, in French</a></p></div>
+<figure><div class="fig"><svg viewBox="0 0 480 172" role="img" aria-label="Diagram: for each opportunity, the strongest evidence is kept and the rest is ignored."><text x="0.0" y="30.0" class="" text-anchor="start">Reported</text><text x="0.0" y="92.0" class="" text-anchor="start">Clues</text><text x="0.0" y="154.0" class="" text-anchor="start">Account</text><path class="link" d="M128.0 12.0L128.0 26.0"/><circle class="on" cx="128.0" cy="26" r="6"/><circle class="hole" cx="128.0" cy="88" r="3"/><circle class="hole" cx="128.0" cy="150" r="3"/><path class="link" d="M157.5 12.0L157.5 88.0"/><circle class="hole" cx="157.5" cy="26" r="3"/><circle class="on" cx="157.5" cy="88" r="6"/><circle class="off" cx="157.5" cy="150" r="4"/><path class="link" d="M187.0 12.0L187.0 26.0"/><circle class="on" cx="187.0" cy="26" r="6"/><circle class="off" cx="187.0" cy="88" r="4"/><circle class="off" cx="187.0" cy="150" r="4"/><path class="link" d="M216.5 12.0L216.5 150.0"/><circle class="hole" cx="216.5" cy="26" r="3"/><circle class="hole" cx="216.5" cy="88" r="3"/><circle class="on" cx="216.5" cy="150" r="6"/><path class="link" d="M246.0 12.0L246.0 88.0"/><circle class="hole" cx="246.0" cy="26" r="3"/><circle class="on" cx="246.0" cy="88" r="6"/><circle class="hole" cx="246.0" cy="150" r="3"/><path class="link" d="M275.5 12.0L275.5 26.0"/><circle class="on" cx="275.5" cy="26" r="6"/><circle class="hole" cx="275.5" cy="88" r="3"/><circle class="off" cx="275.5" cy="150" r="4"/><path class="link" d="M305.0 12.0L305.0 150.0"/><circle class="hole" cx="305.0" cy="26" r="3"/><circle class="hole" cx="305.0" cy="88" r="3"/><circle class="on" cx="305.0" cy="150" r="6"/><path class="link" d="M334.5 12.0L334.5 26.0"/><circle class="on" cx="334.5" cy="26" r="6"/><circle class="off" cx="334.5" cy="88" r="4"/><circle class="hole" cx="334.5" cy="150" r="3"/><path class="link" d="M364.0 12.0L364.0 88.0"/><circle class="hole" cx="364.0" cy="26" r="3"/><circle class="on" cx="364.0" cy="88" r="6"/><circle class="off" cx="364.0" cy="150" r="4"/><path class="link" d="M393.5 12.0L393.5 150.0"/><circle class="hole" cx="393.5" cy="26" r="3"/><circle class="hole" cx="393.5" cy="88" r="3"/><circle class="on" cx="393.5" cy="150" r="6"/><path class="link" d="M423.0 12.0L423.0 26.0"/><circle class="on" cx="423.0" cy="26" r="6"/><circle class="hole" cx="423.0" cy="88" r="3"/><circle class="hole" cx="423.0" cy="150" r="3"/><path class="link" d="M452.5 12.0L452.5 88.0"/><circle class="hole" cx="452.5" cy="26" r="3"/><circle class="on" cx="452.5" cy="88" r="6"/><circle class="off" cx="452.5" cy="150" r="4"/><circle class="ring" r="8"/></svg><p>Diagram with invented examples. One column per opportunity. The evidence kept is in colour.</p></div></figure></header>
+<div class="story"><section><h2>The problem</h2><p>It is easy to calculate the return of an outreach campaign. It is much harder to know which sales really come from it. Only one case is certain: when the salesperson reports it. Everything else is a clue.</p></section><section><h2>What the business asked</h2><p>Two questions: should we keep this type of campaign, and are its opportunities better than the others?</p></section><section><h2>What I built</h2><p>A dbt model that ranks the evidence, from what the salesperson reports down to a simple link with the customer account. For each opportunity, it keeps the first evidence available in that order. In SQL, this is a simple COALESCE.</p></section><section><h2>What I learned</h2><p>The hardest part is not the calculation, it is the rule: which evidence counts more, and when to stop looking.</p></section><p class="side source">No figure or client name is published here.</p></div>
+<a class="next tint" href="profils-des-etudiants.html" style="--l:#A02A95;--d:#EE8BE4;--dot:#C447B8"><span class="side">Next project, Student profiles</span><span class="big">Who trains for data jobs in France?</span></a>
+</main>
+<footer class="page">Projects marked “case study” are practice exercises based on a scenario, not work for real clients.</footer>
+<script src="../../site.js"></script>
+</body>
+</html>
