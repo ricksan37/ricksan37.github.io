@@ -8,6 +8,7 @@ The code of these projects is public:
 
 - [France Data Market](https://github.com/ricksan37/france_data_market): data job ads, collected and tested every week
 - [Startup Atlas](https://github.com/ricksan37/startup_atlas): French start-ups and their investors, on a map
+- [job_radar](https://github.com/ricksan37/job_radar): job ads from four sites in one list, updated every day
 - [Dashboard or agent](https://github.com/ricksan37/dashboard-or-agent): three BI tools compared on the same dbt project
 
 ## About this repository

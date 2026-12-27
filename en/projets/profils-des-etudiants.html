@@ -20,12 +20,14 @@
 try { if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch {}
 const T = {"light": ["Light theme", "Light"], "dark": ["Dark theme", "Dark"], "week0": "At the start, 100 job ads out of 100 are online", "week1": "After 1 week, {left} job ads out of 100 are still online", "weeks": "After {week} weeks, {left} job ads out of 100 are still online", "errors": "{n} out of 20 errors found", "count": "{n} projects using {tool}"};
 </script>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../favicon.png">
 <link rel="stylesheet" href="../../style.css"><style>:root{--blue:#A02A95;--dot:#C447B8}[data-theme=dark]{--blue:#EE8BE4;--dot:#C447B8}</style>
 </head>
 <body>
 <nav aria-label="Site"><div class="in">
 <a class="me" href="../index.html">Riccardo Santini</a>
-<div class="menu"><a href="../index.html#projets">Projects</a><a href="../index.html#parcours">Background</a><a href="../index.html#veille">Articles</a><a href="../index.html#contact">Contact</a></div>
+<div class="menu"><a href="../index.html#projets">Projects</a><a href="../index.html#veille">Tracking</a><a href="../index.html#parcours">Background</a><a href="../index.html#articles">Articles</a><a href="../index.html#contact">Contact</a></div>
 <div class="tools"><div class="lang" role="group" aria-label="Language"><a href="../../projets/profils-des-etudiants.html" hreflang="fr" lang="fr" title="Français">FR</a><a href="../../en/projets/profils-des-etudiants.html" hreflang="en" lang="en" title="English" aria-current=true>EN</a><a href="../../it/projets/profils-des-etudiants.html" hreflang="it" lang="it" title="Italiano">IT</a></div>
 <button type="button" id="theme" hidden></button></div>
 </div></nav>
